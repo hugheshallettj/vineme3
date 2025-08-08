@@ -7,27 +7,20 @@
 
 import React from 'react';
 import { StatusBar, useColorScheme } from 'react-native';
+import { AuthProvider } from './src/contexts';
 import { NavigationProvider } from './src/navigation';
 
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
-  // TODO: Replace with actual authentication state from AuthProvider (Task 4)
-  // For now, defaulting to unauthenticated to show auth stack
-  const isAuthenticated = false;
-  const isOnboarded = false;
-
   return (
-    <>
+    <AuthProvider>
       <StatusBar
         barStyle={isDarkMode ? 'light-content' : 'dark-content'}
         backgroundColor={isDarkMode ? '#1a1a1a' : '#ffffff'}
       />
-      <NavigationProvider 
-        isAuthenticated={isAuthenticated}
-        isOnboarded={isOnboarded}
-      />
-    </>
+      <NavigationProvider />
+    </AuthProvider>
   );
 }
 

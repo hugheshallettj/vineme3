@@ -1,2 +1,3 @@
 // Export all screens from this file
-export {};
+export { SignInScreen } from './SignInScreen';
+export { SignUpScreen } from './SignUpScreen';

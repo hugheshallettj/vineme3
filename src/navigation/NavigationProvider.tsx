@@ -2,16 +2,24 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootNavigator } from './RootNavigator';
+import { useAuth } from '../contexts';
+import { LoadingScreen } from '../components';
 
-interface NavigationProviderProps {
-  isAuthenticated: boolean;
-  isOnboarded: boolean;
-}
+export const NavigationProvider: React.FC = () => {
+  const { user, session, isOnboarded, isLoading } = useAuth();
+  
+  // Show loading screen while initializing authentication
+  if (isLoading) {
+    return (
+      <SafeAreaProvider>
+        <LoadingScreen message="Initializing..." />
+      </SafeAreaProvider>
+    );
+  }
+  
+  // User is authenticated if they have a valid session
+  const isAuthenticated = !!session;
 
-export const NavigationProvider: React.FC<NavigationProviderProps> = ({
-  isAuthenticated,
-  isOnboarded,
-}) => {
   return (
     <SafeAreaProvider>
       <NavigationContainer>
