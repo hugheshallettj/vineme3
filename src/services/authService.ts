@@ -1,6 +1,6 @@
 import { supabase } from '../config/supabase';
 import { User } from '../types';
-import { SupabaseService, ServiceError } from './supabaseService';
+import { SupabaseService } from './supabaseService';
 
 export class AuthService extends SupabaseService {
   // Create user profile in database after successful signup
@@ -104,11 +104,16 @@ export class AuthService extends SupabaseService {
     service?: string;
   }): Promise<User> {
     try {
-      return await this.updateUserProfile(userId, {
+      const updateData: Partial<User> = {
         name: onboardingData.name,
         church_id: onboardingData.church_id,
-        service: onboardingData.service,
-      });
+      };
+      
+      if (onboardingData.service) {
+        updateData.service = onboardingData.service;
+      }
+      
+      return await this.updateUserProfile(userId, updateData);
     } catch (error) {
       throw this.handleError(error);
     }

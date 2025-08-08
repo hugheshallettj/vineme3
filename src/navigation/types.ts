@@ -12,13 +12,20 @@ export type AuthStackParamList = {
 export type OnboardingStackParamList = {
   Welcome: undefined;
   ChurchSelection: undefined;
-  InterestsSelection: undefined;
-  Preferences: undefined;
+  InterestsSelection: { onboardingData?: any };
+  Preferences: { onboardingData?: any };
+};
+
+// Groups Stack Types
+export type GroupsStackParamList = {
+  GroupsList: undefined;
+  GroupDetail: { groupId: string };
+  GroupManagement: { groupId: string };
 };
 
 // Main Tab Types
 export type MainTabParamList = {
-  Groups: undefined;
+  Groups: NavigatorScreenParams<GroupsStackParamList>;
   Events: undefined;
   Social: undefined;
   Profile: undefined;
@@ -37,6 +44,9 @@ export type AuthStackScreenProps<T extends keyof AuthStackParamList> =
 
 export type OnboardingStackScreenProps<T extends keyof OnboardingStackParamList> = 
   NativeStackScreenProps<OnboardingStackParamList, T>;
+
+export type GroupsStackScreenProps<T extends keyof GroupsStackParamList> = 
+  NativeStackScreenProps<GroupsStackParamList, T>;
 
 export type MainTabScreenProps<T extends keyof MainTabParamList> = 
   BottomTabScreenProps<MainTabParamList, T>;

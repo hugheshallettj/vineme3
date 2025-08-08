@@ -113,7 +113,9 @@ describe('AuthService', () => {
         name: 'Test User',
         email: 'test@example.com',
         church_id: 'church-1',
-        role: 'member',
+        role: 'member' as const,
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-01T00:00:00Z',
       };
 
       const mockSelect = jest.fn().mockReturnValue({
@@ -160,7 +162,9 @@ describe('AuthService', () => {
         name: 'Test User',
         email: 'test@example.com',
         church_id: 'church-1',
-        role: 'member',
+        role: 'member' as const,
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-01T00:00:00Z',
       };
 
       jest.spyOn(authService, 'getUserProfile').mockResolvedValue(mockUser);
@@ -176,7 +180,9 @@ describe('AuthService', () => {
         name: '',
         email: 'test@example.com',
         church_id: 'church-1',
-        role: 'member',
+        role: 'member' as const,
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-01T00:00:00Z',
       };
 
       jest.spyOn(authService, 'getUserProfile').mockResolvedValue(mockUser);
@@ -192,7 +198,9 @@ describe('AuthService', () => {
         name: 'Test User',
         email: 'test@example.com',
         church_id: '',
-        role: 'member',
+        role: 'member' as const,
+        created_at: '2024-01-01T00:00:00Z',
+        updated_at: '2024-01-01T00:00:00Z',
       };
 
       jest.spyOn(authService, 'getUserProfile').mockResolvedValue(mockUser);
