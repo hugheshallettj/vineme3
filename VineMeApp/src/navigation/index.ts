@@ -4,4 +4,5 @@ export { AuthStack } from './AuthStack';
 export { OnboardingStack } from './OnboardingStack';
 export { MainTabs } from './MainTabs';
 export { GroupsStack } from './GroupsStack';
+export { EventsStack } from './EventsStack';
 export * from './types';

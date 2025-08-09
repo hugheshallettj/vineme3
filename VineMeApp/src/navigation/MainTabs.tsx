@@ -2,18 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from './types';
 import { GroupsStack } from './GroupsStack';
-
-// Placeholder screens - will be implemented in later tasks
-
-const EventsScreen = () => {
-  const { View, Text } = require('react-native');
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Events Screen</Text>
-      <Text style={styles.subtitle}>To be implemented in task 12</Text>
-    </View>
-  );
-};
+import { EventsStack } from './EventsStack';
 
 const SocialScreen = () => {
   const { View, Text } = require('react-native');
@@ -80,10 +69,11 @@ export const MainTabs = () => {
       />
       <Tab.Screen 
         name="Events" 
-        component={EventsScreen}
+        component={EventsStack}
         options={{
           title: 'Events',
           tabBarLabel: 'Events',
+          headerShown: false, // Let the stack navigator handle headers
         }}
       />
       <Tab.Screen 

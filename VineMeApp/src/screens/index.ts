@@ -8,3 +8,5 @@ export { PreferencesScreen } from './PreferencesScreen';
 export { GroupsScreen } from './GroupsScreen';
 export { GroupDetailScreen } from './GroupDetailScreen';
 export { GroupManagementScreen } from './GroupManagementScreen';
+export { EventsScreen } from './EventsScreen';
+export { EventDetailScreen } from './EventDetailScreen';

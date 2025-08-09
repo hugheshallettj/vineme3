@@ -23,10 +23,16 @@ export type GroupsStackParamList = {
   GroupManagement: { groupId: string };
 };
 
+// Events Stack Types
+export type EventsStackParamList = {
+  EventsList: undefined;
+  EventDetail: { eventId: string };
+};
+
 // Main Tab Types
 export type MainTabParamList = {
   Groups: NavigatorScreenParams<GroupsStackParamList>;
-  Events: undefined;
+  Events: NavigatorScreenParams<EventsStackParamList>;
   Social: undefined;
   Profile: undefined;
 };
@@ -47,6 +53,9 @@ export type OnboardingStackScreenProps<T extends keyof OnboardingStackParamList>
 
 export type GroupsStackScreenProps<T extends keyof GroupsStackParamList> = 
   NativeStackScreenProps<GroupsStackParamList, T>;
+
+export type EventsStackScreenProps<T extends keyof EventsStackParamList> = 
+  NativeStackScreenProps<EventsStackParamList, T>;
 
 export type MainTabScreenProps<T extends keyof MainTabParamList> = 
   BottomTabScreenProps<MainTabParamList, T>;

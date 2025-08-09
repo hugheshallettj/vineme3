@@ -81,7 +81,7 @@
   - Create confirmation dialogs and success feedback
   - _Requirements: 2.3, 2.4, 2.5_
 
-- [ ] 11. Implement group leader management tools
+- [x] 11. Implement group leader management tools
   - Add leader-specific UI elements to group screens
   - Create member management interface for leaders
   - Implement join request approval/rejection functionality
@@ -90,7 +90,7 @@
 
 ## Events Feature Implementation
 
-- [ ] 12. Build Events tab and listing screen
+- [x] 12. Build Events tab and listing screen
 
   - Create EventsScreen with grid/list view of events
   - Display event cards with title, description, date, time, location, image
@@ -98,7 +98,7 @@
   - Handle loading states and empty states
   - _Requirements: 3.1_
 
-- [ ] 13. Create event detail and RSVP functionality
+- [x] 13. Create event detail and RSVP functionality
   - Build EventDetailScreen with complete event information
   - Implement interest marking/RSVP functionality (no ticketing)
   - Add WhatsApp link integration when available
