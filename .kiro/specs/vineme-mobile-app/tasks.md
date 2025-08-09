@@ -124,7 +124,7 @@
 
 ## Profile Management
 
-- [ ] 16. Build Profile tab and user information display
+- [x] 16. Build Profile tab and user information display
 
   - Create ProfileScreen showing user details
   - Display name, email, church, service, avatar
@@ -132,7 +132,7 @@
   - Implement loading states for profile data
   - _Requirements: 5.1, 5.4_
 
-- [ ] 17. Implement profile editing functionality
+- [x] 17. Implement profile editing functionality
   - Create profile edit form with validation
   - Allow modification of user information
   - Update users table with changes

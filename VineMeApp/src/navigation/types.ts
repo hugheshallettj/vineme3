@@ -29,12 +29,18 @@ export type EventsStackParamList = {
   EventDetail: { eventId: string };
 };
 
+// Profile Stack Types
+export type ProfileStackParamList = {
+  ProfileMain: undefined;
+  ProfileEdit: undefined;
+};
+
 // Main Tab Types
 export type MainTabParamList = {
   Groups: NavigatorScreenParams<GroupsStackParamList>;
   Events: NavigatorScreenParams<EventsStackParamList>;
   Social: undefined;
-  Profile: undefined;
+  Profile: NavigatorScreenParams<ProfileStackParamList>;
 };
 
 // Root Stack Types
@@ -56,6 +62,9 @@ export type GroupsStackScreenProps<T extends keyof GroupsStackParamList> =
 
 export type EventsStackScreenProps<T extends keyof EventsStackParamList> = 
   NativeStackScreenProps<EventsStackParamList, T>;
+
+export type ProfileStackScreenProps<T extends keyof ProfileStackParamList> = 
+  NativeStackScreenProps<ProfileStackParamList, T>;
 
 export type MainTabScreenProps<T extends keyof MainTabParamList> = 
   BottomTabScreenProps<MainTabParamList, T>;

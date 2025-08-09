@@ -3,35 +3,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from './types';
 import { GroupsStack } from './GroupsStack';
 import { EventsStack } from './EventsStack';
-import { SocialScreen } from '../screens/SocialScreen';
-
-const ProfileScreen = () => {
-  const { View, Text } = require('react-native');
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Profile Screen</Text>
-      <Text style={styles.subtitle}>To be implemented in task 16</Text>
-    </View>
-  );
-};
-
-const styles = require('react-native').StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
-  },
-  text: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-  },
-});
+import { ProfileStack } from './ProfileStack';
+import { SocialScreen } from '../screens';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -77,10 +50,11 @@ export const MainTabs = () => {
       />
       <Tab.Screen 
         name="Profile" 
-        component={ProfileScreen}
+        component={ProfileStack}
         options={{
           title: 'Profile',
           tabBarLabel: 'Profile',
+          headerShown: false, // Let the stack navigator handle headers
         }}
       />
     </Tab.Navigator>
