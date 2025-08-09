@@ -1,6 +1,10 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+// React Native Config: load environment variables from .env files
+def envFile = System.getenv("ENVFILE") ?: ".env.development"
+project.ext.set("envFile", envFile)
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
 /**
  * This is the configuration block to customize your React Native Android app.
