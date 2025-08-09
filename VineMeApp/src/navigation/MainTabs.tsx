@@ -3,16 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from './types';
 import { GroupsStack } from './GroupsStack';
 import { EventsStack } from './EventsStack';
-
-const SocialScreen = () => {
-  const { View, Text } = require('react-native');
-  return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Social Screen</Text>
-      <Text style={styles.subtitle}>To be implemented in task 14</Text>
-    </View>
-  );
-};
+import { SocialScreen } from '../screens/SocialScreen';
 
 const ProfileScreen = () => {
   const { View, Text } = require('react-native');

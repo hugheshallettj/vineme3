@@ -6,4 +6,5 @@ export { userService } from './userService';
 export { groupService } from './groupService';
 export { eventService } from './eventService';
 export { friendshipService } from './friendshipService';
+export { notificationService } from './notificationService';
 export type { ServiceError } from './supabaseService';

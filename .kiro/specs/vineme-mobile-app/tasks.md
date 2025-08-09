@@ -107,7 +107,7 @@
 
 ## Social Features Implementation
 
-- [ ] 14. Build Social tab and friends management
+- [x] 14. Build Social tab and friends management
 
   - Create SocialScreen with friends list display
   - Implement friend request sending functionality
@@ -115,7 +115,7 @@
   - Add friend search and discovery features
   - _Requirements: 4.1, 4.2, 4.5_
 
-- [ ] 15. Implement friendship request workflow
+- [x] 15. Implement friendship request workflow
   - Create friend request notification system
   - Build accept/reject functionality for incoming requests
   - Update friendship status in database

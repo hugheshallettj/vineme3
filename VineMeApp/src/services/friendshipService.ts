@@ -90,6 +90,32 @@ class FriendshipService extends SupabaseService {
   async respondToFriendRequest(responseData: RespondToFriendRequestPayload): Promise<Friendship> {
     try {
       return await this.withRetry(async () => {
+        const currentUser = await this.getCurrentSession();
+        if (!currentUser?.user?.id) {
+          throw new Error('User must be authenticated to respond to friend requests');
+        }
+
+        // First verify the friendship exists and user is the addressee
+        const { data: existingFriendship, error: fetchError } = await supabase
+          .from('friendships')
+          .select('*')
+          .eq('id', responseData.friendship_id)
+          .eq('addressee_id', currentUser.user.id)
+          .eq('status', 'pending')
+          .single();
+
+        if (fetchError) {
+          if (fetchError.code === 'PGRST116') {
+            throw new Error('Friend request not found or already processed');
+          }
+          throw fetchError;
+        }
+
+        if (!existingFriendship) {
+          throw new Error('Friend request not found or you are not authorized to respond to it');
+        }
+
+        // Update the friendship status
         const { data, error } = await supabase
           .from('friendships')
           .update({
@@ -430,12 +456,30 @@ class FriendshipService extends SupabaseService {
           throw new Error('User must be authenticated');
         }
 
+        // First verify the friendship exists and user is the requester
+        const { data: existingFriendship, error: fetchError } = await supabase
+          .from('friendships')
+          .select('*')
+          .eq('id', friendshipId)
+          .eq('requester_id', currentUser.user.id)
+          .eq('status', 'pending')
+          .single();
+
+        if (fetchError) {
+          if (fetchError.code === 'PGRST116') {
+            throw new Error('Friend request not found or already processed');
+          }
+          throw fetchError;
+        }
+
+        if (!existingFriendship) {
+          throw new Error('Friend request not found or you are not authorized to cancel it');
+        }
+
         const { error } = await supabase
           .from('friendships')
           .delete()
-          .eq('id', friendshipId)
-          .eq('requester_id', currentUser.user.id)
-          .eq('status', 'pending');
+          .eq('id', friendshipId);
 
         if (error) {
           throw error;
@@ -443,6 +487,96 @@ class FriendshipService extends SupabaseService {
       });
     } catch (error) {
       throw this.handleError(error);
+    }
+  }
+
+  // Batch respond to multiple friend requests
+  async batchRespondToFriendRequests(
+    responses: Array<{ friendship_id: string; status: 'accepted' | 'rejected' }>
+  ): Promise<{ successful: string[]; failed: Array<{ friendship_id: string; error: string }> }> {
+    const successful: string[] = [];
+    const failed: Array<{ friendship_id: string; error: string }> = [];
+
+    for (const response of responses) {
+      try {
+        await this.respondToFriendRequest(response);
+        successful.push(response.friendship_id);
+      } catch (error: any) {
+        failed.push({
+          friendship_id: response.friendship_id,
+          error: error.message || 'Unknown error occurred',
+        });
+      }
+    }
+
+    return { successful, failed };
+  }
+
+  // Validate friendship request before sending
+  async validateFriendRequest(addresseeId: string): Promise<{
+    canSend: boolean;
+    reason?: string;
+    existingStatus?: 'pending' | 'accepted' | 'rejected';
+  }> {
+    try {
+      return await this.withRetry(async () => {
+        const currentUser = await this.getCurrentSession();
+        if (!currentUser?.user?.id) {
+          return { canSend: false, reason: 'User must be authenticated' };
+        }
+
+        const requesterId = currentUser.user.id;
+
+        // Check if users are the same
+        if (requesterId === addresseeId) {
+          return { canSend: false, reason: 'Cannot send friend request to yourself' };
+        }
+
+        // Check if addressee exists
+        const { data: addressee, error: userError } = await supabase
+          .from('users')
+          .select('id')
+          .eq('id', addresseeId)
+          .single();
+
+        if (userError || !addressee) {
+          return { canSend: false, reason: 'User not found' };
+        }
+
+        // Check existing friendship
+        const { data: existingFriendship } = await supabase
+          .from('friendships')
+          .select('status')
+          .or(`and(requester_id.eq.${requesterId},addressee_id.eq.${addresseeId}),and(requester_id.eq.${addresseeId},addressee_id.eq.${requesterId})`)
+          .single();
+
+        if (existingFriendship) {
+          const status = existingFriendship.status;
+          if (status === 'pending') {
+            return { 
+              canSend: false, 
+              reason: 'Friend request already pending',
+              existingStatus: status 
+            };
+          } else if (status === 'accepted') {
+            return { 
+              canSend: false, 
+              reason: 'You are already friends with this user',
+              existingStatus: status 
+            };
+          } else if (status === 'rejected') {
+            // Allow sending a new request if previous was rejected
+            return { canSend: true };
+          }
+        }
+
+        return { canSend: true };
+      });
+    } catch (error) {
+      return { 
+        canSend: false, 
+        reason: 'Error validating friend request' 
+      };
     }
   }
 }
